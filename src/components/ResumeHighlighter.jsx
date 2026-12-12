@@ -13,7 +13,7 @@ export default function ResumeHighlighter({ resume, items }) {
     <div className="card p-6 grid md:grid-cols-[1fr_260px] gap-6">
       <div>
         <h2 className="font-semibold text-slate-900 text-lg mb-3">Highlighted Resume</h2>
-        <div className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700 max-h-[28rem] overflow-auto rounded-lg border border-slate-200 p-4">
+        <div className="whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-700 max-h-[28rem] overflow-auto rounded-lg border border-slate-200 p-4">
           {parts.map((p, i) => p.hit ? <mark key={i} className="rounded px-0.5" style={{ background: '#D1FAE5' }}>{p.t}</mark> : <span key={i}>{p.t}</span>)}
         </div>
       </div>

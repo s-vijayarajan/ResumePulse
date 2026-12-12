@@ -9,10 +9,13 @@ export default function KeywordGapPanel({ items }) {
   const missing = list.filter((i) => !i.matched), matched = list.filter((i) => i.matched);
   const copy = (t, k) => { navigator.clipboard?.writeText(t); setDone(k); setTimeout(() => setDone(''), 1200); };
   return (
-    <div className="card p-6">
+    <div className="card p-4 sm:p-6">
       <h2 className="font-semibold text-slate-900 text-lg mb-3">Keyword Gap Analyzer</h2>
-      <div className="flex flex-wrap gap-2 mb-5">
-        {Object.keys(FILTERS).map((k) => <button key={k} onClick={() => setF(k)} className={`px-3 py-1 rounded-full text-sm border ${f === k ? 'bg-brand text-white border-brand' : 'bg-white border-slate-200 hover:bg-slate-50'}`}>{k}</button>)}
+      <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-5">
+        {Object.keys(FILTERS).map((k) => <button key={k} aria-label={k} onClick={() => setF(k)} className={`whitespace-nowrap px-2.5 sm:px-3 py-1 rounded-full text-xs sm:text-sm border ${f === k ? 'bg-brand text-white border-brand' : 'bg-white border-slate-200 hover:bg-slate-50'}`}>
+          <span className="sm:hidden">{k === 'Technical / Hard Skills' ? 'Skills' : k === 'Tools & Frameworks' ? 'Tools' : k === 'Soft Skills' ? 'Soft' : k}</span>
+          <span className="hidden sm:inline">{k}</span>
+        </button>)}
       </div>
       <div className="grid md:grid-cols-2 gap-5">
         <div className="rounded-lg p-4 bg-[#FEF2F2]">
